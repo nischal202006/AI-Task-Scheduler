@@ -112,3 +112,14 @@ MODEL_DIR = "models"
 TASK_HISTORY_FILE = "data/task_history.csv"
 FEEDBACK_LOG_FILE = "data/feedback_log.csv"
 TRAINED_MODEL_FILE = "models/trained_model.pkl"
+
+# =============================================================================
+# Feature Engineering Rationale
+# =============================================================================
+# task_category: Strongest predictor — different task types have fundamentally
+#   different duration distributions (coding avg 90min vs meeting avg 45min)
+# estimated_complexity: User's self-assessment; high correlation with duration
+# historical_avg_similar: Enables personalization; computed per-user per-category
+# day_of_week / time_of_day: Captures productivity patterns (Monday effect, etc.)
+# deadline_urgency_hours: Parkinson's law — work expands to fill available time
+# task_word_count: Weak feature, but useful for writing-heavy tasks
