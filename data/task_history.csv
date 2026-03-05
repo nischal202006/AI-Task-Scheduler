@@ -1,0 +1,101 @@
+task_id,task_name,task_category,estimated_complexity,day_of_week,time_of_day,deadline_urgency_hours,task_word_count,historical_avg_similar,priority,actual_duration_minutes
+1,Study ML concepts,study,1,Monday,evening,16.8,377,0.0,2,45.9
+2,Implement API endpoint,coding,5,Monday,night,3.1,13,0.0,1,140.9
+3,Create user guide,writing,5,Friday,morning,15.1,332,0.0,5,84.6
+4,Review course material,study,5,Thursday,afternoon,42.8,414,0.0,4,89.7
+5,Build data pipeline,coding,2,Saturday,night,20.7,13,0.0,3,87.2
+6,Evaluate cloud services,research,1,Monday,night,26.5,176,0.0,1,70.3
+7,Review design specs,design,3,Sunday,morning,39.1,24,0.0,4,81.9
+8,Debug memory leak,coding,5,Wednesday,evening,14.7,4,0.0,5,134.6
+9,Setup CI pipeline,coding,2,Sunday,evening,61.7,6,120.9,1,89.7
+10,Architecture discussion,meeting,3,Thursday,evening,27.3,13,0.0,2,52.8
+11,Practice SQL queries,study,3,Saturday,morning,46.1,273,0.0,5,46.2
+12,Review security concepts,study,2,Tuesday,night,20.2,473,60.6,4,47.9
+13,Study ML concepts,study,5,Tuesday,evening,17.3,16,57.4,1,80.1
+14,Compare ML frameworks,research,4,Wednesday,morning,65.8,290,0.0,2,57.2
+15,Learn new framework,study,3,Tuesday,night,63.8,329,62.0,4,53.4
+16,Client call,meeting,2,Wednesday,afternoon,53.9,34,0.0,2,38.5
+17,Research best practices,research,5,Thursday,night,16.6,70,0.0,3,103.9
+18,Prototype UI,design,4,Monday,morning,11.9,10,0.0,1,79.6
+19,Practice coding problems,study,4,Friday,morning,28.1,239,63.5,4,54.9
+20,Create style guide,design,3,Friday,morning,49.4,34,0.0,1,58.2
+21,Benchmark tools,research,3,Monday,evening,12.2,1,77.1,4,105.4
+22,Study data structures,study,3,Friday,afternoon,65.8,445,56.5,5,62.0
+23,Practice SQL queries,study,3,Sunday,afternoon,27.5,82,59.7,2,64.0
+24,Design notification system,design,5,Monday,evening,2.4,23,73.2,4,91.0
+25,Literature review,research,2,Monday,afternoon,68.2,43,84.2,5,73.4
+26,Practice algorithms,study,4,Sunday,morning,55.4,65,62.9,5,68.4
+27,Learn new framework,study,4,Friday,afternoon,38.5,310,60.5,3,63.4
+28,Client call,meeting,2,Friday,afternoon,29.3,42,0.0,3,46.4
+29,Complete tutorial,study,3,Thursday,night,18.6,32,62.5,1,61.7
+30,Evaluate cloud services,research,1,Friday,afternoon,16.6,36,82.0,5,57.7
+31,Practice coding problems,study,1,Tuesday,morning,62.0,36,63.9,1,27.1
+32,Create style guide,design,2,Wednesday,night,39.3,46,77.7,2,80.9
+33,Design API contract,design,5,Thursday,afternoon,58.3,12,78.3,4,103.5
+34,Implement caching layer,coding,1,Saturday,night,31.1,29,113.1,3,59.3
+35,Practice SQL queries,study,1,Saturday,morning,29.6,173,56.9,1,37.4
+36,Write migration script,coding,2,Tuesday,afternoon,32.9,27,102.3,5,60.2
+37,Draft project report,writing,3,Thursday,afternoon,32.5,441,0.0,1,64.7
+38,Design UI mockup,design,1,Monday,morning,66.8,15,82.6,1,32.1
+39,Create user guide,writing,4,Thursday,night,62.4,462,0.0,2,80.1
+40,Add unit tests,coding,2,Thursday,morning,19.8,50,86.2,4,69.9
+41,Retrospective,meeting,3,Thursday,night,14.5,13,45.9,2,58.4
+42,Optimize query performance,coding,5,Saturday,morning,5.1,37,82.7,3,104.7
+43,Brainstorming session,meeting,5,Sunday,afternoon,69.2,5,49.0,1,66.0
+44,Write meeting notes,writing,1,Friday,morning,29.7,482,76.5,2,31.6
+45,Design API contract,design,2,Friday,morning,6.8,42,73.1,5,40.2
+46,Plan feature layout,design,5,Friday,evening,15.5,45,69.5,3,102.8
+47,Explore new library,research,2,Wednesday,night,48.7,153,79.5,2,73.2
+48,Status update,meeting,3,Sunday,morning,33.5,36,52.4,1,50.9
+49,Fix login bug,coding,1,Friday,afternoon,19.8,22,76.8,5,70.3
+50,Implement API endpoint,coding,2,Wednesday,evening,32.1,34,72.9,2,57.2
+51,Learn new framework,study,3,Friday,morning,22.3,339,51.6,5,54.3
+52,Add unit tests,coding,2,Wednesday,morning,53.7,9,72.5,1,62.7
+53,Research best practices,research,3,Friday,afternoon,15.5,324,82.7,3,75.9
+54,Evaluate cloud services,research,5,Thursday,evening,7.6,216,77.1,1,105.4
+55,Investigate performance issue,research,1,Monday,evening,46.2,134,77.1,2,76.9
+56,Write meeting notes,writing,4,Friday,night,1.7,38,65.2,5,89.1
+57,Learn testing methods,study,2,Friday,morning,42.4,75,48.8,3,36.5
+58,Architecture discussion,meeting,2,Monday,evening,64.8,50,52.0,3,49.0
+59,Add input validation,coding,3,Tuesday,afternoon,26.1,35,73.0,1,93.8
+60,Status update,meeting,5,Saturday,afternoon,62.4,11,54.1,2,66.5
+61,Team standup,meeting,1,Tuesday,evening,58.0,47,58.2,4,35.5
+62,Write documentation,writing,3,Tuesday,morning,62.9,439,70.0,4,52.4
+63,Design review,meeting,2,Tuesday,night,22.7,50,53.6,3,39.0
+64,Update README,writing,2,Monday,afternoon,24.3,442,63.6,4,45.9
+65,Build data pipeline,coding,3,Wednesday,night,24.5,1,77.7,5,112.4
+66,Optimize query performance,coding,3,Tuesday,evening,8.7,27,79.3,1,105.6
+67,Investigate performance issue,research,3,Thursday,morning,64.9,97,77.8,4,70.2
+68,Survey user feedback,research,1,Saturday,night,37.9,412,80.3,1,76.0
+69,Design API contract,design,2,Wednesday,night,68.4,21,71.9,1,72.3
+70,Plan feature layout,design,3,Saturday,morning,37.0,42,70.2,3,57.8
+71,Code review session,meeting,3,Thursday,evening,10.0,26,48.2,5,49.2
+72,Review security concepts,study,4,Saturday,afternoon,41.4,207,43.4,5,79.3
+73,Create wireframe,design,1,Wednesday,evening,31.5,37,61.0,2,47.8
+74,Design UI mockup,design,3,Thursday,night,49.0,32,64.2,4,100.7
+75,Design review,meeting,2,Saturday,morning,37.6,40,47.8,3,20.3
+76,Design database schema,design,3,Monday,afternoon,16.9,12,76.3,3,87.4
+77,Write blog post,writing,1,Monday,afternoon,44.4,393,59.8,4,42.3
+78,Optimize query performance,coding,4,Thursday,afternoon,36.1,15,86.3,4,106.7
+79,Draft email template,writing,1,Sunday,morning,16.5,411,52.3,4,36.4
+80,Review design patterns,study,5,Thursday,morning,18.7,434,46.9,5,53.2
+81,Setup CI pipeline,coding,4,Tuesday,night,71.1,38,96.2,5,123.0
+82,Read research paper,research,4,Friday,night,32.7,81,80.9,5,110.7
+83,Practice SQL queries,study,4,Thursday,evening,60.6,141,52.1,2,85.7
+84,Design notification system,design,4,Saturday,afternoon,32.2,45,73.2,3,82.0
+85,Literature review,research,2,Wednesday,evening,64.4,41,87.8,3,63.2
+86,Write documentation,writing,2,Tuesday,night,51.2,32,53.2,2,53.4
+87,Design review,meeting,4,Wednesday,night,5.4,26,42.1,4,59.6
+88,Client call,meeting,5,Saturday,morning,28.0,0,40.7,5,51.5
+89,Research best practices,research,3,Sunday,night,39.2,376,79.4,4,93.7
+90,Prototype UI,design,5,Tuesday,night,20.4,31,75.1,2,111.3
+91,Create REST controller,coding,4,Wednesday,night,60.7,8,108.3,2,126.8
+92,Create style guide,design,5,Monday,night,41.1,1,85.8,5,131.8
+93,Setup CI pipeline,coding,4,Tuesday,night,4.6,24,114.9,2,105.3
+94,Read research paper,research,2,Thursday,evening,55.0,194,82.8,3,71.8
+95,Explore new library,research,4,Wednesday,morning,2.4,276,83.1,4,61.5
+96,Write migration script,coding,3,Tuesday,morning,54.6,15,113.5,1,63.2
+97,Draft project report,writing,1,Friday,afternoon,10.0,342,46.1,2,40.1
+98,Implement API endpoint,coding,5,Tuesday,night,55.4,10,105.0,3,146.8
+99,Plan system architecture,design,5,Saturday,morning,69.5,6,102.6,2,88.9
+100,Design database schema,design,1,Wednesday,night,67.8,12,100.3,4,53.2
