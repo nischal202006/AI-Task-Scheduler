@@ -221,3 +221,13 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     df.to_csv(args.output, index=False)
     print(f"\n✓ Dataset saved to {args.output}")
+
+
+def check_category_balance(df: pd.DataFrame, min_per_category: int = 5) -> bool:
+    """Verify each category has minimum representation."""
+    counts = df["task_category"].value_counts()
+    for cat in config.TASK_CATEGORIES:
+        if counts.get(cat, 0) < min_per_category:
+            print(f"  ⚠ Category '{cat}' has only {counts.get(cat, 0)} records (min: {min_per_category})")
+            return False
+    return True
