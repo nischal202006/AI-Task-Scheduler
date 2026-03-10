@@ -189,6 +189,10 @@ class TaskScheduler:
             "work_window": f"{self.constraints.work_start // 60:02d}:00 - {self.constraints.work_end // 60:02d}:00",
         }
 
+    def add_blocked_window(self, start_h: int, start_m: int, end_h: int, end_m: int):
+        """Add a custom blocked time window to the schedule."""
+        self.constraints.add_blocked_window(start_h, start_m, end_h, end_m)
+
     def print_schedule(self):
         """Print a formatted schedule to console."""
         print("\n" + "=" * 70)
