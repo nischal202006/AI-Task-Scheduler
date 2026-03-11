@@ -165,6 +165,15 @@ class TaskScheduler:
             })
         return tasks
 
+    def detect_conflicts(self) -> list:
+        """Detect any overlapping tasks in the current schedule."""
+        conflicts = []
+        sorted_tasks = sorted(self.scheduled_tasks, key=lambda t: t.start_time)
+        for i in range(len(sorted_tasks) - 1):
+            if sorted_tasks[i].end_time > sorted_tasks[i + 1].start_time:
+                conflicts.append((sorted_tasks[i], sorted_tasks[i + 1]))
+        return conflicts
+
     def get_schedule_summary(self) -> dict:
         """Get a summary of the current schedule."""
         total = len(self.scheduled_tasks) + len(self.unscheduled_tasks)
