@@ -181,3 +181,11 @@ class FeedbackCollector:
             return 0
         df = pd.read_csv(self.feedback_path)
         return len(df)
+
+
+    def get_recent_feedback(self, n: int = 10) -> pd.DataFrame:
+        """Get the N most recent feedback entries."""
+        df = self.get_feedback_dataframe()
+        if df.empty:
+            return df
+        return df.tail(n)
