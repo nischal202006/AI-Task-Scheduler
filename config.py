@@ -123,3 +123,24 @@ TRAINED_MODEL_FILE = "models/trained_model.pkl"
 # day_of_week / time_of_day: Captures productivity patterns (Monday effect, etc.)
 # deadline_urgency_hours: Parkinson's law — work expands to fill available time
 # task_word_count: Weak feature, but useful for writing-heavy tasks
+
+# =============================================================================
+# UI Messages for Cold Start Progress
+# =============================================================================
+
+COLD_START_MESSAGES = {
+    0: "🥶 Getting started — add tasks to begin learning!",
+    5: "📊 5 tasks logged — building your profile...",
+    10: "🔄 10 tasks — ML predictions are now active!",
+    15: "📈 15 tasks — predictions becoming personalized...",
+    20: "🎯 20 tasks — almost fully personalized!",
+    25: "✅ 25+ tasks — fully personalized predictions active!",
+}
+
+def get_cold_start_message(task_count: int) -> str:
+    """Get the appropriate cold start message for the current task count."""
+    milestones = sorted(COLD_START_MESSAGES.keys(), reverse=True)
+    for milestone in milestones:
+        if task_count >= milestone:
+            return COLD_START_MESSAGES[milestone]
+    return COLD_START_MESSAGES[0]
