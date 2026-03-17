@@ -186,8 +186,242 @@ def render_task_input():
             st.success(f"✅ Added: {task_name}")
 
 
+# =============================================================================
+# Schedule Display
+# =============================================================================
 
-# Schedule, feedback, and analysis sections — in progress
+def render_schedule(work_start: int, work_end: int):
+    """Generate and display the task schedule."""
+    st.header("📅 Today's Schedule")
+
+    if not st.session_state.tasks:
+        st.info("Add tasks above to generate a schedule.")
+        return
+
+    # Create DataFrame from tasks
+    tasks_df = pd.DataFrame(st.session_state.tasks)
+
+    # Get predictions
+    pipeline = st.session_state.pipeline
+    predictions = pipeline.predict(tasks_df)
+
+    # Show predictions
+    st.subheader("⏱️ Duration Predictions")
+    pred_df = tasks_df[["task_name", "task_category", "estimated_complexity", "priority"]].copy()
+    pred_df["Predicted Duration (min)"] = [f"{p:.0f}" for p in predictions]
+    st.dataframe(pred_df, use_container_width=True, hide_index=True)
+
+    # Generate schedule
+    if st.button("🗓️ Generate Schedule", use_container_width=True):
+        constraints = ScheduleConstraints(
+            work_start=work_start * 60,
+            work_end=work_end * 60,
+        )
+        scheduler = TaskScheduler(constraints)
+        result = scheduler.schedule(tasks_df, predictions)
+        st.session_state.schedule_result = (result, scheduler, predictions)
+
+    # Display schedule
+    if st.session_state.schedule_result:
+        result, scheduler, preds = st.session_state.schedule_result
+        summary = scheduler.get_schedule_summary()
+
+        # Summary metrics
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Scheduled", f"{summary['scheduled']}/{summary['total_tasks']}")
+        col2.metric("Total Duration", f"{summary['total_duration_minutes']:.0f} min")
+        col3.metric("Utilization", f"{summary['utilization_percent']}%")
+        col4.metric("Work Window", summary["work_window"])
+
+        # Schedule timeline
+        st.subheader("📋 Schedule Timeline")
+        scheduled = [t for t in result if t.is_scheduled]
+        unscheduled = [t for t in result if not t.is_scheduled]
+
+        if scheduled:
+            timeline_data = []
+            for task in sorted(scheduled, key=lambda t: t.start_time):
+                timeline_data.append({
+                    "Time": f"{task.start_formatted} - {task.end_formatted}",
+                    "Task": task.task_name,
+                    "Category": task.task_category,
+                    "Duration": f"{task.predicted_duration:.0f} min",
+                    "Priority": f"P{task.priority}",
+                })
+            st.table(pd.DataFrame(timeline_data))
+
+        if unscheduled:
+            st.warning(f"⚠️ {len(unscheduled)} task(s) could not be scheduled today:")
+            for task in unscheduled:
+                st.write(f"  - {task.task_name}: {task.conflict_reason}")
+
+
+# =============================================================================
+# Feedback Section
+# =============================================================================
+
+def render_feedback():
+    """Render the feedback collection interface."""
+    st.header("✅ Complete Task & Give Feedback")
+
+    if not st.session_state.tasks:
+        st.info("Add and schedule tasks first.")
+        return
+
+    # Task selector
+    task_names = [t["task_name"] for t in st.session_state.tasks]
+    selected_task = st.selectbox("Select completed task", task_names)
+
+    if selected_task:
+        task_data = next(t for t in st.session_state.tasks if t["task_name"] == selected_task)
+
+        # Get predicted duration
+        task_df = pd.DataFrame([task_data])
+        predicted = st.session_state.pipeline.predict(task_df)[0]
+
+        st.write(f"**Predicted duration:** {predicted:.0f} minutes")
+
+        # Feedback slider — pre-filled at predicted value
+        actual_duration = st.slider(
+            "How long did this actually take? (minutes)",
+            min_value=5,
+            max_value=300,
+            value=int(predicted),
+            step=5,
+            help="Adjust the slider to the actual time spent",
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            if st.button("📤 Submit Feedback", use_container_width=True):
+                collector = st.session_state.feedback_collector
+                result = collector.record_feedback(task_data, predicted, actual_duration)
+
+                error_direction = "over" if result["error"] < 0 else "under"
+                st.success(
+                    f"Feedback recorded! Prediction was {abs(result['error']):.0f} min "
+                    f"{error_direction}-estimated ({result['accuracy_pct']:.0f}% accurate)"
+                )
+
+                # Remove completed task
+                st.session_state.tasks = [
+                    t for t in st.session_state.tasks if t["task_name"] != selected_task
+                ]
+
+        with col2:
+            if st.button("⏭️ Skip Feedback", use_container_width=True):
+                st.session_state.tasks = [
+                    t for t in st.session_state.tasks if t["task_name"] != selected_task
+                ]
+                st.info("Task removed. Feedback skipped.")
+
+
+# =============================================================================
+# Prediction vs Actual Chart
+# =============================================================================
+
+def render_prediction_chart_placeholder():
+    st.info("Chart will be added by nischal202006")
+
+def render_prediction_chart():
+    """Render the Prediction vs Actual analysis chart."""
+    st.header("📈 Prediction vs Actual Analysis")
+
+    feedback_df = st.session_state.feedback_collector.get_feedback_dataframe()
+
+    if feedback_df.empty or len(feedback_df) < 2:
+        st.info(
+            "Complete at least 2 tasks with feedback to see the analysis chart. "
+            "This chart shows how well the model predicts task durations over time."
+        )
+        return
+
+    # Create the scatter plot
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+    # --- Chart 1: Scatter Plot ---
+    ax1 = axes[0]
+    categories = feedback_df["task_category"].unique()
+    colors = plt.cm.Set2(np.linspace(0, 1, len(categories)))
+    color_map = dict(zip(categories, colors))
+
+    for cat in categories:
+        cat_data = feedback_df[feedback_df["task_category"] == cat]
+        ax1.scatter(
+            cat_data["predicted_duration"],
+            cat_data["actual_duration"],
+            c=[color_map[cat]],
+            label=cat,
+            s=60,
+            alpha=0.7,
+            edgecolors="white",
+            linewidth=0.5,
+        )
+
+    # Reference line (perfect prediction)
+    max_val = max(
+        feedback_df["predicted_duration"].max(),
+        feedback_df["actual_duration"].max(),
+    ) * 1.1
+    ax1.plot([0, max_val], [0, max_val], "k--", alpha=0.4, label="Perfect prediction")
+
+    ax1.set_xlabel("Predicted Duration (min)", fontsize=11)
+    ax1.set_ylabel("Actual Duration (min)", fontsize=11)
+    ax1.set_title("Predicted vs Actual Duration", fontsize=13, fontweight="bold")
+    ax1.legend(fontsize=9, loc="upper left")
+    ax1.grid(True, alpha=0.3)
+
+    # --- Chart 2: Error Over Time ---
+    ax2 = axes[1]
+    feedback_df = feedback_df.reset_index(drop=True)
+    ax2.bar(
+        range(len(feedback_df)),
+        feedback_df["absolute_error"],
+        color=[color_map.get(cat, "gray") for cat in feedback_df["task_category"]],
+        alpha=0.7,
+        edgecolor="white",
+        linewidth=0.5,
+    )
+
+    # Rolling MAE
+    if len(feedback_df) >= 3:
+        rolling_mae = feedback_df["absolute_error"].rolling(window=3, min_periods=1).mean()
+        ax2.plot(range(len(rolling_mae)), rolling_mae, "r-", linewidth=2, label="Rolling MAE (3)")
+        ax2.legend(fontsize=9)
+
+    ax2.set_xlabel("Task Number", fontsize=11)
+    ax2.set_ylabel("Absolute Error (min)", fontsize=11)
+    ax2.set_title("Prediction Error Over Time", fontsize=13, fontweight="bold")
+    ax2.grid(True, alpha=0.3, axis="y")
+
+    plt.tight_layout()
+    st.pyplot(fig)
+    plt.close()
+
+    # MAE metric
+    overall_mae = feedback_df["absolute_error"].mean()
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Overall MAE", f"{overall_mae:.1f} min")
+    col2.metric("Total Feedback Points", len(feedback_df))
+
+    # Trend indicator
+    if len(feedback_df) >= 6:
+        mid = len(feedback_df) // 2
+        first_mae = feedback_df.iloc[:mid]["absolute_error"].mean()
+        second_mae = feedback_df.iloc[mid:]["absolute_error"].mean()
+        improvement = first_mae - second_mae
+        col3.metric(
+            "Trend",
+            f"{second_mae:.1f} min",
+            delta=f"{improvement:+.1f} min",
+            delta_color="inverse",
+        )
+
+
+# =============================================================================
+# Main Application
+# =============================================================================
 
 def main():
     st.title("🗓️ AI Task Scheduler")
@@ -195,6 +429,7 @@ def main():
 
     work_start, work_end = render_sidebar()
 
+    # Tabs for main content
     tab1, tab2, tab3, tab4 = st.tabs([
         "📝 Add Tasks",
         "📅 Schedule",
@@ -206,16 +441,14 @@ def main():
         render_task_input()
 
     with tab2:
-        st.header("📅 Today's Schedule")
-        st.info("Schedule display — connecting to backend...")
+        render_schedule(work_start, work_end)
 
     with tab3:
-        st.header("✅ Feedback")
-        st.info("Feedback collection — in progress...")
+        render_feedback()
 
     with tab4:
-        st.header("📈 Analysis")
-        st.info("Prediction vs Actual chart — in progress...")
+        render_prediction_chart()
+
 
 if __name__ == "__main__":
     main()
