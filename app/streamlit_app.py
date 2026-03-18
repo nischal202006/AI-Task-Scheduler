@@ -321,9 +321,6 @@ def render_feedback():
 # Prediction vs Actual Chart
 # =============================================================================
 
-def render_prediction_chart_placeholder():
-    st.info("Chart will be added by nischal202006")
-
 def render_prediction_chart():
     """Render the Prediction vs Actual analysis chart."""
     st.header("📈 Prediction vs Actual Analysis")
