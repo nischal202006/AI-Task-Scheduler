@@ -82,7 +82,7 @@ class RetrainingPipeline:
 
         self.task_count = len(df)
 
-        if df.empty:
+        if df is None or df.empty:
             # Pure cold start — use hardcoded defaults
             self.global_averages = {
                 "coding": 90, "writing": 60, "research": 75,

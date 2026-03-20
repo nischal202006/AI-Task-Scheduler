@@ -95,6 +95,9 @@ class TaskScheduler:
         self.unscheduled_tasks = []
         self.consecutive_work_minutes = 0
 
+        if tasks.empty:
+            return []
+
         # Create task list with predicted durations
         task_list = self._prepare_tasks(tasks, predicted_durations)
 
