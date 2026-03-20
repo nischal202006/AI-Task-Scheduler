@@ -30,6 +30,7 @@ from scheduler.scheduler import TaskScheduler
 from scheduler.constraints import ScheduleConstraints
 from feedback.feedback_collector import FeedbackCollector
 from feedback.retrain import RetrainingPipeline
+from config import get_cold_start_message
 
 
 # =============================================================================
