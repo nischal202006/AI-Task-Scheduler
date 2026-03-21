@@ -421,6 +421,16 @@ def render_prediction_chart():
 # Main Application
 # =============================================================================
 
+def handle_errors(func):
+    """Decorator to handle errors gracefully in Streamlit."""
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            st.error(f"An error occurred: {str(e)}")
+            st.info("Please try refreshing the page or contact support.")
+    return wrapper
+
 def main():
     st.title("🗓️ AI Task Scheduler")
     st.caption("Intelligent task scheduling with ML-powered duration prediction")
