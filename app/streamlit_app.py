@@ -450,3 +450,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    st.sidebar.divider()
+    st.sidebar.caption("Built with ❤️ by nischal202006 & Shashank3312")
